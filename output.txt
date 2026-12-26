@@ -1,0 +1,21 @@
+quarter integral at most [1.24951753786 +/- 1.54e-12]
+lower bound exceeds 0.625000000000
+17 invalid or insufficient dual records rejected
+tail contributions [0.00755456 +/- 3.71e-9] [0.0244918 +/- 2.31e-8] [0.00821755 +/- 2.50e-9]
+zone 1 bound before tails [7.04153803 +/- 3.30e-9]
+zone 2 bound before tails [5.82426702 +/- 1.93e-9]
+zone 3 bound before tails [5.37837941 +/- 3.83e-9]
+zone 4 bound before tails [5.24100603 +/- 6.91e-10]
+zone 5 bound before tails [5.19074563 +/- 2.32e-9]
+zone 6 bound before tails [5.16479574 +/- 1.37e-10]
+zone 7 bound before tails [5.14515111 +/- 4.62e-9]
+zone 8 bound before tails [5.13187974 +/- 3.11e-9]
+zone 9 bound before tails [5.21452268 +/- 4.54e-9]
+zone 10 bound before tails [5.29318493 +/- 2.49e-9]
+zone 11 bound before tails [5.28170682 +/- 4.80e-9]
+zone 12 bound before tails [6.11720927 +/- 1.48e-9]
+zone 13 bound before tails [7.55287305 +/- 4.82e-9]
+ring mean, high harmonics and quadratic jump checked symbolically
+direct quadrature of quarter integral 1.243949
+270 antenna sums agree within 1e-8 for ten sizes, all four remainders
+maximum diagnostic difference below 1e-09

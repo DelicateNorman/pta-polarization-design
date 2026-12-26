@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={The weakest polarization of a pulsar array},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}GRAVITATIONAL WAVES \quad / \quad PULSAR ARRAYS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\bfu}{\mathbf u}
+\newcommand{\bfv}{\mathbf v}
+{\Huge\bfseries\color{ink}The weakest polarization of a pulsar array\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A design question for a single gravitational-wave source}
+Consider a pulsar timing array in the Earth-term approximation with $N$ equally precise pulsars. At any source direction it has two polarization channels. We would like the weaker of these to be as sensitive as possible even in the least favorable part of the sky.
+
+The ideal isotropic power response per pulsar in Section 1 is $1/6$. Write $\Delta_N$ for the smallest possible loss from this value, optimizing the positions of all $N$ pulsars. What is the sharp first-order coefficient of this loss? We submit the following partial bounds for review:
+\[
+ \boxed{\displaystyle
+ \frac58\le\liminf_{N\to\infty}N\Delta_N
+ \le\limsup_{N\to\infty}N\Delta_N\le \frac{19}{5}.}
+\]
+The lower bound uses the incompatibility of two local angular patterns near a pair of pulsars. The upper bound uses bands of latitude with two rings of pulsars in each band. The construction includes every sufficiently large integer $N$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{sky.png}
+\end{center}
+The right panel shows the loss multiplied by $N$ for one finite design. The white dots mark the pulsars. Exact alignments are excluded from the infimum defining the sensitivity, but all directions arbitrarily close to alignment are included. Restoring the coherent pulsar term would change the problem there.
+
+\page{1 \quad A two-polarization response}
+Let $p_1,\ldots,p_N$ be distinct unit directions to pulsars, and $s$ a unit vector toward a single source, opposite the propagation direction. For any orthonormal tangent frame $e_1,e_2$ at $s$ set
+\[
+ F_j(s)=\frac{[p_j\cdot(e_1+\ii e_2)]^2}{2(1-p_j\cdot s)},\qquad
+ u_j=(\Re F_j,\Im F_j)^\top,\qquad
+ G(s)=\frac1N\sum_j u_j u_j^\top.
+\]
+Use only $s\ne p_j$ for all $j$. Sign conventions for the two real channels do not affect the eigenvalues. When $p_j=-s$ the response is zero. See [1--3] for the antenna pattern and the use of the singular values of the response matrix.
+
+For a real unit polarization vector $h$, $h^\top G h$ is the mean squared projected response for equal independent noise, after dividing out a common waveform and noise scale. We use
+\[
+ \Delta_N=\frac16-\sup_{\{p_j\}}\ \inf_{s\notin\{p_j\}}\lambda_{\min}(G(s)).
+\]
+Determine whether $N\Delta_N$ converges and find its limit, or determine both limiting extrema if different. No averaging over polarization or source direction is made in the optimization.
+
+\subt{An equivalent discrepancy}
+Put
+\[
+ Z(s)=\sum_j F_j(s)^2,\qquad
+ T(s)=\sum_j\frac{(1+p_j\cdot s)^2}{4}-\frac N3 .
+\]
+The moduli satisfy $|F_j|=(1+p_j\cdot s)/2$. The angular average of $T$ is zero. Diagonalizing the real two by two matrix gives
+\[
+ 2N\left(\frac16-\lambda_{\min}G(s)\right)=|Z(s)|-T(s).
+\]
+Let $M=\sup_s(|Z|-T)$ for a fixed array. Then $M\ge0$ and $2N\Delta_N=\inf M$. A uniformly distributed continuum gives $Z=T=0$ by azimuthal averaging. An exactly constant trace need not remove the directional dependence of the weaker channel for a finite array.
+
+\page{2 \quad Finding two close pulsars with small trace excess}
+Consider a sequence of arrays with $N\to\infty$ and bounded $M$. For a lower bound on the liminf we may pass to a subsequence with $M$ convergent. Since $T\ge-M$ and has mean zero, its $L^1$ norm for probability area is at most $2M$. Write
+\[
+ v=\sum_j p_j,\qquad Q=\sum_j p_jp_j^\top-\frac N3 I,\qquad
+ T(s)=\frac{v\cdot s}2+\frac{s^\top Qs}{4}.
+\]
+The symmetric matrix $Q$ has zero trace. By finite-dimensional norm equivalence, $v,Q$, the supremum of $|T|$ and the Lipschitz constant of $T$ for chordal distance are uniformly bounded. In particular
+\[
+ \sum_j T(p_j)=|v|^2/2+\operatorname{tr}(Q^2)/4=O(1).
+\]
+The trace polynomial is evaluated at the excluded directions by continuity.
+
+\subt{A weighted closest pair}
+Fix $\epsilon>0$. A positive fraction of the pulsars have $T(p_j)\le\epsilon/2$ since $T$ is bounded below and the average on the pulsars tends to zero. Write
+\[
+ \eta_j=(\epsilon-T(p_j))_+,\qquad d_j=\min_{k\ne j}|p_j-p_k|.
+\]
+Choose $i$ minimizing $d_j/\eta_j$ for $\eta_j>0$ and let $k$ be a nearest neighbor. Put $D=d_i$. A packing bound for the positive fraction just found yields $D/\eta_i=O(N^{-1/2})$. In fact disjoint chordal caps of radius half the minimum separation have areas proportional to its square. Hence $D=O(N^{-1/2})$. Lipschitz continuity gives
+\[
+ \eta_k/\eta_i=1+O(N^{-1/2}),\qquad d_k\ge D(1-o(1)).
+\]
+In particular $T\le\epsilon+o(1)$ within chordal distance $2D$ of either center.
+
+\subt{An inverse-distance estimate}
+In a cap of radius $c\eta_i$ about either center, for sufficiently small fixed $c>0$, the other pulsars have $\eta_j\ge\eta_i/2$ and separation at least $D/2$. Ordering their distances from the center gives a lower bound $c' D\sqrt h$ on the $h$th distance by packing. The sum of inverse distances to all other pulsars is therefore $O(\sqrt N/D+N/\eta_i)$ for each center. This estimate will control the third angular harmonic.
+
+\page{3 \quad What a local angular test sees}
+Use stereographic coordinates centered on $p_i$, with $s$ at $w$ and another pulsar at $a$. The vector represented by $w$ is
+\[
+ (2\Re w,2\Im w,1-|w|^2)/(1+|w|^2).
+\]
+Use the tangent frame obtained by sending $w$ to zero by the rotation $\zeta\mapsto(\zeta-w)/(1+\bar w\zeta)$. In that frame the contribution to $Z$ is
+\[
+ K_a(w)=\frac{(a-w)^2(1+\bar a w)^4}
+ {(\bar a-\bar w)^2(1+|a|^2)^2(1+|w|^2)^2}.
+ \tag{1}
+\]
+This follows by writing the response in the rotated coordinate. An antipodal pulsar uses the limit at infinity. For the center itself the expression is $\ee^{4\ii\theta}/(1+r^2)^2$ on $w=r\ee^{\ii\theta}$.
+
+\subt{Other pulsars contribute negligibly in modes three and above}
+Take a fixed $0<R<1$, $0<r\le RD/2$. For all sufficiently large $N$ this circle has $r<|a|$ for every other pulsar, at either center. Expand $(\bar a-\bar w)^{-2}$ in powers of $\bar w$. A positive angular coefficient of order $m\ge3$ comes from a numerator monomial $w^j$ with $m\le j\le6$, paired with $\bar w^{j-m}$.
+
+If $l$ powers of $w$ come from $(a-w)^2$, the magnitude of this term is bounded up to an absolute factor by
+\[
+ \frac{|a|^{m-2l}}{(1+|a|^2)^2}r^{2j-m},
+ \qquad 0\le l\le2,\quad 0\le j-l\le4 .
+\]
+Here $m-2l\le4$. For $m\ge4$ the exponent on $|a|$ is nonnegative, so the total is $O(ND^4)=o(1)$. For $m=3$ it is at worst $-1$. Since the chordal distance is $2|a|/\sqrt{1+|a|^2}$, Section 2 bounds the total by
+\[
+ O\big(D^3(N+\sqrt N/D+N/\eta_i)\big)=o(1).
+\]
+All these estimates are uniform in the indicated radii. Modes above six are absent from the other contributions. Thus only the central pulsar leaves a nonzero limiting coefficient in any of these modes, and its fourth coefficient tends to one.
+
+\page{4 \quad The overlapping disks}
+For real coefficients $c_m$ with $c_4=1$, take a finite angular polynomial
+\[
+ h(\xi)=\sum_{m=3}^{m_0}c_m\xi^m,\qquad
+ H(z)=\mathbf1_{\{0<|z|<1\}}h(z/|z|).
+\]
+In the local coordinates of either center, integrate $Z$ against the conjugate of $H(2w/(RD))$. By Section 3 and angular integration the answer, with area normalized by $(D/2)^2$, tends to $\pi R^2$. One can use sphere area divided by $D^2$ equivalently, since its local density after rescaling tends uniformly to one.
+
+\subt{Passing to one frame}
+Rotate each center's coordinate system so the other center lies on its positive real axis. In the first scaled coordinate $z=2w/D$ the two centers tend to $0,1$. The second scaled coordinate tends to $1-z$ uniformly on bounded subsets. Indeed if the second center is at $a>0$ in the first coordinates, the second coordinate is $(a-w)/(1+aw)$ with $2a/D\to1$. The smooth frames differ by a rotation tending uniformly to $\pi$ on this scale. Since $Z$ transforms with the fourth power of the frame phase, this difference gives a multiplier tending to one. Changes of area and chart contribute $o(1)$ by the uniform bound on $|Z|$, with convergence of the test functions almost everywhere. No convergence assumption on the fields $Z$ is needed.
+
+Adding the two integrals and bounding the result by the modulus on the union gives, for $M_0=\lim M$,
+\[
+ 2\pi R^2\le(M_0+\epsilon)
+ \int_{\C}|H(z/R)+H((1-z)/R)|\dd^2 z .
+\]
+First take $R\uparrow1$ by bounded convergence, then $\epsilon\downarrow0$. Thus with $I=\int_{\C}|H(z)+H(1-z)|\dd^2 z$ we have
+\[
+ \liminf_{N\to\infty} N\Delta_N\ \ge\ \pi/I.
+\]
+Here one takes arrays approaching the infima of $M$ to within $o(1)$, or the conclusion is immediate for an unbounded liminf. A single disk with $h(\xi)=\xi^4$ would yield just $1/2$. The overlap prevents attaining that value because the two tests need different phases.
+
+\page{5 \quad A certified angular polynomial}
+Use the coefficients in increasing order from three to nine
+\[
+ (c_m)= (463,1000,796,382,94,-133,-105)/1000 .
+\]
+For $j=0,1,2$ the sums $\sum_m m^j|c_m|$ are at most $3,15,76$, respectively. These bound the values and first two angular derivatives of $h$.
+
+\subt{Integrating a quarter by symmetry}
+Restrict to $\Im z\ge0$ and $\Re z\le1/2$ by conjugation and exchange of the centers. Only $|z|<1$ contributes there. Write $z=\rho\ee^{\ii u}$, $0\le u\le\pi$. In the region of overlap use $\rho=R(u)v$, $0\le v\le1$ with
+\[
+ R(u)=
+ \begin{cases}
+ 1/(2\cos u),&0\le u\le\pi/3,\\
+ 2\cos u,&\pi/3\le u\le\pi/2 .
+ \end{cases}
+\]
+Integrate the modulus of the complex function
+\[
+ G(u,v)=R^2v\left[h(\ee^{\ii u})+
+ h\left(\frac{1-z}{|1-z|}\right)\right].
+\]
+For $\pi/3\le u\le\pi/2$ add the integral of $|(1-R^2)h(\ee^{\ii u})/2|$, and for $\pi/2\le u\le\pi$ add that of $|h(\ee^{\ii u})/2|$.
+
+\subt{Derivative bounds}
+On the two rectangles separately, $R\le1$, $|R'|\le2$, $|R''|\le7$. Put $\beta=\arg(1-z)$. From $|1-z|\ge1/2$, $|z_u|\le3$, $|z_v|\le1$, $|z_{uu}|\le12$, $|z_{uv}|\le3$ and $z_{vv}=0$, logarithmic differentiation bounds $|\beta_u|,|\beta_v|$ by $6,2$ and $|\beta_{uu}|,|\beta_{uv}|,|\beta_{vv}|$ by $60,18,4$. The product rule now gives
+\[
+ |G_{uu}|\le6500,\qquad |G_{uv}|\le1950,\qquad |G_{vv}|\le650.
+\]
+For instance the first is bounded by $22\cdot6+8\cdot15\cdot7+76(1+36)+15\cdot60$. The two single integrands before taking moduli have second derivatives bounded by $140$ and $38$, respectively. These loose bounds avoid differentiating the modulus at zeros.
+\page{6 \quad Integration and an equal-weight design}
+On each rectangle divide both axes into 320 equal parts. For a cell of widths $a,b$, the mean of $|G|$ is bounded above by
+\[
+ \left(|G_0|^2+\frac{a^2 |G_{u,0}|^2+b^2|G_{v,0}|^2}{12}\right)^{1/2}
+ +\frac{6500a^2+650b^2}{24}+\frac{1950ab}{16},
+\]
+where subscript zero denotes the center. Use Cauchy--Schwarz on the affine Taylor part and integrate the absolute remainder using Section 5. The mixed term uses the mean absolute product of the centered coordinates. Apply the one-dimensional version to the single integrands. In \texttt{dual.py} ball arithmetic gives $I/4<1.24952$, so $\pi/I>5/8$. Independent quadrature in Cartesian slices gives approximately $1.243949$ for $I/4$.
+
+\subt{Construction for the other direction}
+For $N\ge28$ write $B=\lfloor N/4\rfloor$, $J=\lfloor\sqrt{B/7}\rfloor$ and
+\[
+ C_J=B/J^2,\qquad b_j=\lfloor C_J j^2\rfloor,\qquad
+ m_j=b_j-b_{j-1}\quad(1\le j\le J).
+\]
+Thus $C_J\to7$. Build $J$ latitude bands from each pole, indexed outward from that pole. The height coordinate is $z$, the cosine of colatitude from the north pole. In band $j$ use two rings of $m=m_j$ and $m'=m_j$ equally spaced pulsars, with the sole exception that $m'=m_j+(N-4B)$ for the final northern band. Both rings can start at longitude zero. Begin each band at distance $4b_{j-1}/N$ in height from its pole. Its width is $2(m+m')/N$. The two sides meet without a gap.
+
+Use fractional distances into the band
+\[
+ \frac12-\sqrt{\frac{m'}{12m}},\qquad
+ \frac12+\sqrt{\frac{m}{12m'}} .
+\]
+These are interior since $m\ge7$ and $0\le m'-m\le3$. With weights proportional to the respective counts they integrate all polynomials through degree two exactly for uniform height in the band. Each ring also integrates longitude modes of order one and two exactly. The full array therefore has $T=0$. We need only bound its unnormalized $|Z|$.
+
+\page{7 \quad The exact sum on a ring}
+Take a source at height $t$ with longitude $\phi$, and a ring at height $z$ with $m$ pulsars. For $-1<z\le t<1$ put
+\[
+ w=\sqrt{(1-t)/(1+t)},\quad r=\sqrt{(1-z)/(1+z)},\quad
+ x=\log(r/w)=\arctanh t-\arctanh z .
+\]
+Choose the meridional and azimuthal tangent directions at the source. For $z>t$ rotate by $\pi$ about the equatorial axis at the source longitude, replacing $(z,t,\phi)$ by $(-z,-t,-\phi)$ in the formulas. This reverses both frame axes and preserves the fourth power. Equivalently set the source longitude to zero first and reverse the relative longitudes.
+
+\subt{A Laurent expansion}
+For a pulsar of relative longitude $\arg \xi$, $|\xi|=1$, Section 3 gives the contribution
+\[
+ \frac{(r\xi-w)^2(\xi+wr)^4}{\xi^2(r-w\xi)^2(1+r^2)^2(1+w^2)^2}.
+\]
+When $x>0$ expand $(r-w\xi)^{-2}$ in powers of $\xi$. The mean is
+\[
+ J_-(z,t)=
+ \frac{(1-t)^2}{8(1+t)^2}
+ \left[(3t^2+12t+15)z^2+4(t+4)z+3-4t-t^2\right].
+\]
+The opposite branch is $J_+(z,t)=J_-(-z,-t)$. There are no negative modes below $-2$. For harmonic $k\ge4$, collecting the seven numerator terms gives the coefficient
+\[
+ 4\sinh^2 x\,\frac{1-z^2}{1-t^2}\,\ee^{-kx}(k-\coth x-2t).
+\]
+For example, writing the numerator coefficients as $g_i$, the sum before simplification is
+$\sum_{i=0}^6 (k+3-i)g_i(w/r)^{k+2-i}/[r^2(1+r^2)^2(1+w^2)^2]$.
+
+Summing the positive multiples of $m$ with $Q=\ee^{-m(x+\ii\phi)}$ gives an error from $mJ_-$ of
+\[
+ E=4m\sinh^2 x\,\frac{1-z^2}{1-t^2}\,
+ \frac Q{1-Q}\left(\frac m{1-Q}-\coth x-2t\right).
+ \tag{2}
+\]
+At $z=t$ away from the excluded points the double factor cancels in the Laurent expression. Only modes from $-2$ to $2$ remain and the error is zero. At the poles a ring sums to zero by fourth-harmonic cancellation.
+
+\page{8 \quad Error of the two-height rule}
+The longitude mean is piecewise quadratic in height, and the sphere mean vanishes. Thus the error of replacing the exact longitude means by their values on our weighted rings occurs only in the band of the source, since
+\[
+ J_-(z,t)-J_+(z,t)=
+ \frac{4(z-t)}{1-t^2}-\frac{12t(z-t)^2}{(1-t^2)^2}.
+ \tag{3}
+\]
+If the source is on a boundary either band may be used. Use height relative to the nearer band pole, reversing both heights for southern bands. Here and below the reference pole means the one from which the band was built, even in the final equatorial band.
+
+Let $h$ be the width of the source band. Write $\xi\in[0,1]$ for the fractional distance of the source from its poleward edge. Denote by $D_i(\xi)$ the two-node quadrature average of $(\xi-v)_+^i$ on $0\le v\le1$ minus $\xi^{i+1}/(i+1)$. Then the absolute height error is
+\[
+ \frac{2N h^2}{1-t^2}
+ \left|D_1-\frac{3t h}{1-t^2}D_2\right|.
+\]
+This follows by extending $J_-$ across the band and correcting on $z>t$ using (3). For equal counts let
+\[
+ a=\frac12-\frac1{\sqrt{12}},\qquad b=1-a .
+\]
+In that case $D_i=((\xi-a)_+^i+(\xi-b)_+^i)/2-\xi^{i+1}/(i+1)$. For the possibly unequal last band these formulas are valid in the limit, uniformly in $\xi$, since its counts diverge and their ratio tends to one.
+
+\subt{Fixed and growing band indices}
+Take any sequence of sources and array sizes tending to infinity. Pass to a subsequence on which the source band's index $n$ is fixed or tends to infinity, and $t,\xi$ converge. Use $t,\xi$ also for the limits.
+
+For fixed $n$, put $p=2n-1$, $y=1/p$, $u=(1-y)^2/4+y\xi$. Then $t\to1$ and the height error tends to
+\[
+ 4c\left|\frac{D_1}u-\frac{3yD_2}{2u^2}\right|,\qquad c=7 .
+ \tag{4}
+\]
+Indeed eventually $b_j=cj^2$ for fixed $j$. Use $h=4cp/N$ and $1-t=h p u$ before taking the limit. If $n=1$ and $\xi\le a$ the limiting expression is zero by cancellation, including $\xi=0$ by continuity. In that first interval even before the limit the factor after cancellation stays bounded and tends to zero.
+
+\page{9 \quad A bound for the longitude error}
+For a growing band index $n$, $0\le t\le1$ in the limit and $h/(1-t^2)\to0$. The limiting height error is $8P|D_1|$ with $P=4c/(1+t)$, bounded by $32c|D_1|$. Indeed $1-t\sim4C_J n^2/N$ and $h\sim8 C_J n/N$ there.
+
+\subt{A bound uniform in longitude}
+In (2) write $s=mx$, $q=\ee^{-s}$, $A=(\coth x+2t)/m$, $\delta=1-q$. Use the transformed $z,t$ with $z\le t$ here. Since $|Q-q|^2=q(|1-Q|^2-\delta^2)$, one has
+\[
+ \frac{|1-A(1-Q)|}{|1-Q|^2}
+ \le\frac{|1-A\delta|+|A|\delta\sqrt q/2}{\delta^2}.
+\]
+In fact $|1-Q|\ge\delta$ and $\sqrt{v^2-\delta^2}/v^2\le1/(2\delta)$ for $v\ge\delta$. Put
+\[
+ S(s)=\frac{s}{\sinh(s/2)},\quad
+ R(s)=\frac{1-\ee^{-s}}s,\quad
+ L(x)=\frac{\sinh x}{x},\quad U=x\coth x+2t x.
+\]
+All removable singularities use the continuous extension. This gives the bound
+\[
+ |E|\le \frac{1-z^2}{1-t^2}\, S(s)^2 L(x)^2
+ \left(|1-UR(s)|+\tfrac12|U|R(s)\ee^{-s/2}\right). \tag{5}
+\]
+Another useful bound follows by replacing $A$ by $1/s$ and charging the error directly in (2). Since $|\coth x-1/x|\le1$ the error in $A$ is at most $3/m$. Thus the parenthesis of (5) can alternatively be replaced by
+\[
+ 1-R(s)+\tfrac12 R(s)\ee^{-s/2}+3\delta/m . \tag{6}
+\]
+
+\subt{A summable tail}
+The height ratio in (5) is at most $\ee^{2x}$ by logarithmic differentiation in $\arctanh t$. Since $L(x)\le\ee^x$, (6) gives
+\[
+ |E|\le7s^2\ee^{-3s/7}\qquad (m\ge7,\ s\ge3).
+\]
+Indeed $4(1+3/7)/(1-\ee^{-3})^2<7$. One can replace $3/7$ in the exponent by $5/7$ when $m\ge14$, or when the height ratio is at most one.
+\page{10 \quad Taking limits of the ring sums}
+Number the bands consecutively from the source's reference pole to the other pole. The source is in band $n\le J$. Consider a ring in band $n+k$ and write $j=\min(n+k,2J+1-n-k)$ for the ring's own index from its pole.
+
+\subt{Why one can take the limit ring by ring}
+Map a height $z$ to $v=J\sqrt{1-z}$ if $z\ge0$ and $v=2J-J\sqrt{1+z}$ otherwise. The image of each band differs from its nominal unit interval by bounded endpoint errors, uniformly in $J$. In fact at an ordinary boundary the corresponding pole distance is $\sqrt{4J^2b_j/N}=j+O(1)$ by $b_j=\lfloor C_J j^2\rfloor$. At the equatorial meeting point the error is $O(1/J)$. For a ring the distance $p$ of this coordinate from the nearer endpoint of $[0,2J]$ is at most $2j$ for all sufficiently large arrays, by the same formulas and the special last-band rule.
+
+The absolute derivative of $\arctanh z$ with respect to $v$ is at least $1/\min(v,2J-v)$. That minimum grows by at most the distance traveled. Hence for coordinate separation $D$ of ring and source,
+\[
+ s=m|\arctanh z-\arctanh t|
+ \ge m\log(1+D/p)\ge 7\log(1+D/2).
+\]
+Here $m\ge7j$ and $j\log(1+v/j)\ge\log(1+v)$ for $v\ge0$. Since $D\ge |k|-O(1)$, Section 9 gives a summable bound of order $\log^2(2+|k|)/(1+|k|)^3$ for large offsets. Bounded offsets have a uniform bound by (5)--(6) for $s\le3$ and the tail bound otherwise. This proves the needed domination for absolute errors, treating absent rings as zero.
+
+\subt{Growing source index}
+For fixed offset $k$ and $n\to\infty$, a ring at fraction $v=a,b$ has $s\to P|k+v-\xi|$. Indeed its height displacement from the source divided by $h$ tends to $k+v-\xi$ up to sign, since consecutive widths are asymptotically equal. Across the equator the order of the two fractions reverses and they still form the same set. Also $mh/(1-t^2)\to P$ and the relative change of $1-t^2$ over bounded offsets tends to zero. Now $x\to0$, the height ratio tends to one, $m\to\infty$ and (6) applies with the last term omitted. We may use $s\ge 2c|k+v-\xi|$ in the limit when taking a decreasing envelope of the bound.
+
+\page{11 \quad The polar limits}
+If $n$ stays fixed, for a fixed ring index $j=n+k$ and fraction $v=a,b$ put
+\[
+ Z_0=(n-1)^2+(2n-1)\xi,\qquad
+ Z_j=(j-1)^2+(2j-1)v .
+\]
+In this limit $m=c(2j-1)$, and
+\[
+ x\to\frac12|\log(Z_j/Z_0)|,\qquad
+ \frac{1-z^2}{1-t^2}\to Z_j/Z_0 .
+\]
+If $Z_0=0$ each fixed ring gives zero by the tail estimate. Otherwise the ratio is $\ee^{2\epsilon x}$ with $\epsilon=1$ for a ring farther from the pole than the source and $-1$ for a closer one. After reflection to put $z\le t$, the transformed source height tends to $\epsilon$. At equality of the two radii we may use either limiting sign and $x=0$. These formulas give (5) with $U=x\coth x+2\epsilon x$.
+
+\subt{Uniformly in large fixed indices}
+For $n\ge12$ fixed keep offsets $-3\le k\le3$ for direct estimation. Put $y=1/(2n-1)$, $u$ as in Section 8,
+\[
+ \tau=1+2ky,\qquad H=k+(k^2-k)y+\tau v-\xi .
+\]
+Then $y^2Z_0=u$, $y^2 Z_j=u+yH$ and $m=c\tau/y\ge119$. The inequality $|\log a|\ge2|a-1|/(a+1)$ for $a>0$ yields
+\[
+ s\ge c\tau |H|/(2u+yH).
+\]
+For these rings we use the envelope of (6), taking the height ratio at most $\ee^{2s/119}$ and $x\le s/119$.
+
+\subt{Small fixed indices}
+For $1\le n\le11$ keep all $1\le j\le n+3$. Use the exact limiting $s$ and (5) for $m<119$. The negative sign suffices for $j<n$. Otherwise take the worse of both signs. For $m\ge119$ use the preceding coarser bound with the actual limiting $s$. All rules use only a lower bound for $s$ once a decreasing envelope has been formed.
+
+\page{12 \quad Tail constants and interval checks}
+For a fixed polar index, the farther rings $k\ge4$ have $s\ge c(k-1)$ by comparing $\sqrt{Z_j}\ge j-1$ with $\sqrt{Z_0}\le n$ and using $\log(A/B)\ge(A-B)/A$ for $A\ge B$. Their counts are at least 14. Both sides of the growing-index limit have the same lower bound for $|k|\ge4$. Write $g(s)=7s^2\ee^{-5s/7}$. The ratio $g(7k)/g(7(k-1))$ for $k\ge4$ is below $1/2$. Thus even counting both directions and both rings, these tails cost at most $8g(21)$.
+
+For $n\ge12$ fixed, on the closer side with $k\le-4$ the height ratio is below one and $g$ again applies. The two rings at $j=1$ cost at most $2g(7\log 11)$. For $j\ge2$ put $l=-k$. We have
+\[
+ s\ge 7(2j-1)\log(1+(l-1)/j)\ge21\log((l+1)/2),
+\]
+since $2j-1\ge3j/2$ and $j\log(1+v/j)$ increases in $j$ for $v>0$. With $w=(l+1)/2\ge5/2$, the last bound yields $g(s)\le3087(\log w)^2/w^{15}\le 3087(0.14) w^{-13}$. Sum by the first value plus twice the integral from $5/2$ to infinity. Counting both rings, the sum of all tail allowances above is below $0.044$.
+
+\subt{Making a decreasing envelope}
+The code \texttt{rings.py} covers $0\le s\le36$ by intervals of length $1/64$. On each it bounds (5) or (6). $S(s),R(s)$ decrease, while $L(x),x\coth x$ increase. Use their endpoint enclosures and ball operations. Beyond 36 the decreasing bound $7s^2\ee^{-3s/7}$ suffices. Take suffix maxima including this tail. For each call round the lower bound for $s$ down to the left endpoint of a bin, checking the rounding inequality by ball arithmetic.
+
+Split $[0,1]$ at $a,b$ and each part into 1,024 equal subintervals for $\xi$. For $n\le11$ minimize the log ratio in Section 11 in absolute value over that interval by its endpoints or zero. For large fixed $n$ use the whole interval $0\le y\le1/23$ in the formulas of Section 11. For growing $n$ use Section 10. The errors of the height rule are bounded on the same intervals, using $D_i(1-\xi)=(-1)^{i+1}D_i(\xi)$ for the final part. This identity follows by exact integration of the full linear and quadratic polynomials.
+
+\page{13 \quad Combining the estimates}
+The following bounds for the unnormalized $|Z|$ include the height error and all directly estimated rings. They exclude the additional tail allowance $0.044$. Each number rounds upward.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Fixed $n$ & Bound & Fixed $n$ & Bound\\\midrule
+1&7.042&7&5.146\\
+2&5.825&8&5.132\\
+3&5.379&9&5.215\\
+4&5.242&10&5.294\\
+5&5.191&11&5.282\\
+6&5.165&$\ge12$&6.118\\
+\bottomrule
+\end{tabular}
+\end{center}
+For growing $n$ the bound is $7.553$. These are 128-bit ball comparisons. The finite table and the tail bound give $|Z|<7.6$ in the limiting estimates. More precisely, along any sequence of array sizes take directions approaching the suprema, and pass to the fixed-index or growing-index subsequences of Section 8. Domination in Section 10 bounds the limsup of the absolute error sum by the corresponding limiting majorants. Thus the supremal $|Z|$ for the designs has limsup at most $7.6$. Since the trace is exact, this proves $\limsup N\Delta_N\le3.8$.
+
+\subt{Separate tests}
+In \texttt{second.py} the longitude mean, high-harmonic coefficient and branch difference are checked by symbolic identities. The angular dual integral is tested by an independent Cartesian quadrature. In \texttt{direct.py} the response of each individual pulsar is evaluated and summed in physical coordinates, then compared with (2). For 270 tests including sources on ring latitudes, ten sizes and all four remainder cases, the differences were below $10^{-8}$. The tests exposed an earlier missing factor in the high-harmonic expression. The displayed version and the limiting bounds here include the height ratio.
+
+\subt{What remains}
+The two-center lower estimate does not incorporate the other local patterns in the same neighborhood. The ring construction bounds errors by their moduli separately and leaves room for cancellations. The sharp leading loss could require a different local pattern, a different global distribution or stronger interactions between these constraints. The question includes whether there is just one asymptotic coefficient.
+\page{14 \quad Literature and scope}
+\begin{enumerate}
+\item S.\ R.\ Taylor, \href{https://arxiv.org/abs/2603.10120v2}{On the angular localization of gravitational-wave signals by pulsar timing arrays}, Eq.\ (6). The familiar complex antenna pattern has a denominator $2(1+\hat\Omega\cdot p)$. We use the source direction $s=-\hat\Omega$. The tangent frame may change the convention for the cross polarization.
+\item X.-J.\ Zhu et al., \href{https://arxiv.org/abs/1502.06001v2}{Detection and localization of single-source gravitational waves with pulsar timing arrays}, Eqs.\ (10)--(13). Their noise-whitened two-column response and its singular values motivate the weaker polarization observable. Equal independent noise is imposed here.
+\item B.\ J.\ Burt, A.\ N.\ Lommen and L.\ S.\ Finn, \href{https://arxiv.org/abs/1005.5163v3}{Optimizing Pulsar Timing Arrays to Maximize Gravitational Wave Single Source Detection: a First Cut}. See the single-source sensitivity and orientation averaging calculation. Our design minimizes a loss involving the weaker polarization at each direction.
+\item K.\ Grunthal et al., \href{https://arxiv.org/abs/2601.13957v1}{Optimising gravitational-wave sky maps for pulsar timing arrays}. Their sky maps address anisotropy in a stochastic gravitational-wave background. The present problem concerns the coherent response to an individual plane wave.
+\end{enumerate}
+We have not found the leading worst-polarization coefficient in those works. The bounds above are proposed for independent review.
+
+\subt{Conditions on interpretation}
+Our observable uses the Earth term alone. The unit-direction model is applied right up to, but excluding, exact collinearity with a pulsar. We do not claim the approximation to a full timing residual remains uniform as this angle shrinks. At a fixed wavelength and pulsar distance, the coherent delayed contribution can matter precisely in such a region [1]. No timing fit, observational noise spectrum, distance uncertainty or astrophysical prior on the source position is included. The sharp coefficient is a benchmark within this specified response model.
+
+\subt{Credits}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, computation, testing, figures and writing. See the archive for reproducing the checks, a development history and reuse terms.
+\end{document}
